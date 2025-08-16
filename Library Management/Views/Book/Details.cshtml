@@ -1,0 +1,66 @@
+﻿@model Library_Management.Models.BookListViewModel
+
+<div class="modal-header bg-primary text-white border-0">
+    <h5 class="modal-title fw-bold fs-4">@Model.Title</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    <div class="row g-4">
+        <!-- Cover Image -->
+        <div class="col-md-4 text-center">
+            <img src="@Model.CoverImageUrl"
+                 class="img-fluid rounded shadow-sm"
+                 alt="@Model.Title"
+                 style="max-height: 300px; object-fit: cover;">
+        </div>
+
+        <!-- Details -->
+        <div class="col-md-8">
+            <dl class="row mb-3">
+                <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(m => m.ISBN)</dt>
+                <dd class="col-sm-8">@Model.ISBN</dd>
+
+                <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(m => m.AuthorName)</dt>
+                <dd class="col-sm-8 d-flex align-items-center gap-2">
+                    <span>@Model.AuthorName</span>
+                    @if (!string.IsNullOrEmpty(Model.AuthorProfileImageUrl))
+                    {
+                        <img src="@Model.AuthorProfileImageUrl"
+                             class="rounded-circle border"
+                             style="width: 32px; height: 32px; object-fit: cover;"
+                             alt="Author Profile">
+                    }
+                </dd>
+
+                <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(m => m.Genre)</dt>
+                <dd class="col-sm-8">@Model.Genre</dd>
+
+                <dt class="col-sm-4 fw-semibold">@Html.DisplayNameFor(m => m.PublishedDate)</dt>
+                <dd class="col-sm-8">@Model.PublishedDate?.ToString("yyyy-MM-dd")</dd>
+
+                <dt class="col-sm-4 fw-semibold">Available Copies</dt>
+                <dd class="col-sm-8">@Model.AvailableCopies / @Model.TotalCopies</dd>
+            </dl>
+
+            <hr />
+
+            <h6 class="fw-semibold mb-2">@Html.DisplayNameFor(m => m.Description)</h6>
+            <p class="text-muted small mb-0" style="white-space: pre-line;">@Model.Description</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer border-0 d-flex justify-content-between">
+    <a asp-action="Index" class="btn btn-outline-light">
+        <i class="bi bi-arrow-left"></i> Close
+    </a>
+
+    <!-- Add Copies Form -->
+    <form asp-action="AddCopy" asp-controller="Book" method="post" class="m-0 p-0">
+        <input type="hidden" name="id" value="@Model.BookId" />
+        <button type="submit" class="btn btn-light fw-semibold">
+            <i class="bi bi-plus-circle me-1"></i> Add Copy
+        </button>
+    </form>
+</div>
